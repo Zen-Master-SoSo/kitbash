@@ -34,12 +34,14 @@ from PyQt5.QtWidgets import (
 from PyQt5.QtGui import QIcon
 from qt_extras import ShutUpQT, DevilBox
 from qt_extras.list_layout import VListLayout
+from qt_extras.settings import get_setting, set_setting
+from qt_extras.geometry_saver import GeometrySaver
 from recent_items_list import RecentItemsList
 from sfzen import SAMPLES_ABSPATH
 from sfzen.drumkits import Drumkit
 from kitbash import (
 	APPLICATION_NAME, PACKAGE_DIR, DEFAULT_STYLE,
-	styles, set_application_style, get_setting, set_setting, GeometrySaver, audio,
+	styles, set_application_style, audio,
 	KEY_PREVIEW_VELOCITY, KEY_STYLE, KEY_SAMPLES_MODE,
 	KEY_RECENT_DRUMKIT_FOLDER, KEY_RECENT_DRUMKITS,
 	KEY_RECENT_PROJECT_FOLDER, KEY_RECENT_PROJECTS)
@@ -72,6 +74,7 @@ class MainWindow(QMainWindow, GeometrySaver):
 		with ShutUpQT():
 			uic.loadUi(join(PACKAGE_DIR, 'gui', 'main_window.ui'), self)
 		self.setWindowIcon(QIcon(join(PACKAGE_DIR, 'res', 'kitbash-icon.png')))
+		self.action_save_bashed_kit.setIcon(QIcon(join(PACKAGE_DIR, 'res', 'save-sfz-icon.svg')))
 		self.b_save_kit.setIcon(QIcon(join(PACKAGE_DIR, 'res', 'save-sfz-icon.svg')))
 		self.b_save_kit.setIconSize(QSize(20, 20))
 		# Setup signals
@@ -174,6 +177,15 @@ class MainWindow(QMainWindow, GeometrySaver):
 		self.b_save_project.setEnabled(has_kits)
 		self.b_save_kit.setEnabled(has_kits)
 		self.b_copy_path.setVisible(bool(self.saved_sfz_filename))
+
+	# -----------------------------------------------------------------
+	# GeometrySaver overrides
+
+	def get_setting(self, key, default = None, type_ = None):
+		return get_setting(key, default, type_)
+
+	def set_setting(self, key, value):
+		set_setting(key, value)
 
 	# -----------------------------------------------------------------
 	# Style functions:
@@ -579,21 +591,22 @@ class MainWindow(QMainWindow, GeometrySaver):
 	@pyqtSlot()
 	def slot_save_kit(self):
 		if self.saved_sfz_filename is None:
-			return self.slot_save_kit_as()
-		try:
-			self.bashed_kit.save_as(
-				self.saved_sfz_filename, samples_mode = self.saved_sfz_samples_mode)
-		except OSError as e:
-			if e.errno == 18:
-				DevilBox('Hardlinks between devices are not allowed.\n' +
-					'Choose a different path or sample mode.')
-			elif e.errno == 2:
-				return self.slot_save_kit_as()
-			else:
-				DevilBox(str(e))
+			self.slot_save_kit_as()
 		else:
-			self.statusbar.showMessage(f'Saved {self.saved_sfz_filename}', MESSAGE_TIMEOUT)
-			self.update_ui()
+			try:
+				self.bashed_kit.save_as(
+					self.saved_sfz_filename, samples_mode = self.saved_sfz_samples_mode)
+			except OSError as e:
+				if e.errno == 18:
+					DevilBox('Hardlinks between devices are not allowed.\n' +
+						'Choose a different path or sample mode.')
+				elif e.errno == 2:
+					self.slot_save_kit_as()
+				else:
+					DevilBox(str(e))
+			else:
+				self.statusbar.showMessage(f'Saved {self.saved_sfz_filename}', MESSAGE_TIMEOUT)
+				self.update_ui()
 
 	@pyqtSlot()
 	def slot_save_kit_as(self):

@@ -24,9 +24,11 @@ from os.path import realpath, splitext
 from functools import partial
 from PyQt5.QtCore import Qt, pyqtSlot, QCoreApplication
 from PyQt5.QtWidgets import QVBoxLayout, QLabel, QFileDialog, QGroupBox, QRadioButton
-from sfzen import (
-	SAMPLES_ABSPATH, SAMPLES_RELPATH, SAMPLES_COPY, SAMPLES_SYMLINK, SAMPLES_HARDLINK)
-from kitbash import set_setting, GeometrySaver, KEY_SAMPLES_MODE
+from qt_extras.geometry_saver import GeometrySaver
+from qt_extras.settings import get_setting, set_setting
+from sfzen import (SAMPLES_ABSPATH, SAMPLES_RELPATH, SAMPLES_COPY,
+	SAMPLES_SYMLINK, SAMPLES_HARDLINK)
+from kitbash import KEY_SAMPLES_MODE
 
 
 class KitSaveDialog(QFileDialog, GeometrySaver):
@@ -76,6 +78,18 @@ class KitSaveDialog(QFileDialog, GeometrySaver):
 			self.r_hardlink.setChecked(True)
 		self.layout().addWidget(gb)
 		self.selected_file = None
+
+	# -------------------------
+	# GeometrySaver overrides
+
+	def get_setting(self, key, default = None, type_ = None):
+		return get_setting(key, default, type_)
+
+	def set_setting(self, key, value):
+		set_setting(key, value)
+
+	# -------------------------
+	# Slots
 
 	@pyqtSlot(int, bool)
 	def slot_set_mode(self, mode, _):

@@ -23,8 +23,9 @@ Provides MainWindow of the kitbash application.
 import logging	# pylint: disable = unused-import
 from tempfile import mkstemp
 from os import unlink
+from qt_extras.settings import get_setting, set_setting
 from qt_liquid_pool import LiquidPool
-from kitbash import get_setting, set_setting, KEY_MIDI_SOURCE, KEY_AUDIO_SINK
+from kitbash import KEY_MIDI_SOURCE, KEY_AUDIO_SINK
 
 
 class Audio(LiquidPool):
