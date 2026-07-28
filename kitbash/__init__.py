@@ -30,7 +30,7 @@ from qt_extras import DevilBox
 from qt_extras.settings import get_setting
 from xdg_soso import XDGSetup
 
-__version__ = "1.12.0"
+__version__ = "1.12.1"
 
 VENDOR_NAME					= 'ZenSoSo'
 APPLICATION_NAME			= 'KitBash'
