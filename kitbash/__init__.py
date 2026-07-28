@@ -18,8 +18,7 @@
 #  MA 02110-1301, USA.
 #
 """
-Provides universal settings, styles, cached icons, and pixmaps, and the base
-class of windows which save and restore their own geometry.
+A GUI application which you can use to create a new SFZ drumkit from pieces of other drumkits.
 """
 import logging
 from os.path import dirname, basename, splitext, join
@@ -35,7 +34,6 @@ __version__ = "1.12.0"
 
 VENDOR_NAME					= 'ZenSoSo'
 APPLICATION_NAME			= 'KitBash'
-PACKAGE_NAME				= 'kitbash'
 PACKAGE_DIR					= dirname(__file__)
 DEFAULT_STYLE				= 'system'
 AUDIO_ICON_SIZE				= 16
@@ -74,7 +72,7 @@ def set_application_style():
 class KitbashSetup(XDGSetup):
 
 	def __init__(self):
-		super().__init__(PACKAGE_NAME, APPLICATION_NAME)
+		super().__init__(__package__, APPLICATION_NAME)
 		self.vendor_name = VENDOR_NAME
 		self.comment = "Bash together new .SFZ drumkits from pieces of existing ones."
 		self.application_icon = join(dirname(__file__), 'res', 'kitbash-icon.svg')

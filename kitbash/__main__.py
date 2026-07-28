@@ -28,7 +28,7 @@ from PyQt5.QtWidgets import QApplication
 from qt_extras import exceptions_hook
 from qt_extras.settings import init_settings
 from xdg_soso import is_xdg
-from kitbash import VENDOR_NAME, PACKAGE_NAME, KitbashSetup
+from kitbash import VENDOR_NAME, KitbashSetup
 from kitbash.gui.main_window import MainWindow
 
 
@@ -82,7 +82,7 @@ menu.""")
 			pass
 		#-----------------------------------------------------------------------
 		app = QApplication([])
-		init_settings(VENDOR_NAME, PACKAGE_NAME)
+		init_settings(VENDOR_NAME, __package__)
 		sys.excepthook = exceptions_hook
 		main_window = MainWindow(options)
 		main_window.show()
