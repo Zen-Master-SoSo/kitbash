@@ -196,7 +196,7 @@ class DrumkitWidget(QFrame):
 		Triggered by the "remove" button click event.
 		"""
 		audio().delete_synth(self.synth)
-		self.sig_remove_drumkit.emit(self)
+		self.sig_remove_drumkit.emit(self)	# TODO: You can use "sender()" instead
 
 	@pyqtSlot(bool)
 	def slot_hide(self, state):
