@@ -216,7 +216,8 @@ class DrumkitWidget(QFrame):
 		Updates the "use count" label with the number of selected instruments.
 		Sets the audio indicator pixmap based on if playing or not.
 		"""
-		use_count = len([ b for b in self.frm_groups.findChildren(InstrumentButton) if b.isChecked() ])
+		use_count = len([ b for b in self.frm_groups.findChildren(InstrumentButton)
+			if b.isChecked() ])
 		self.lbl_use_count.setText(f'({use_count})')
 		font = self.lbl_use_count.font()
 		font.setBold(bool(use_count))
@@ -312,7 +313,8 @@ class DrumkitWidget(QFrame):
 					if inst_button.inst.inst_id in sel['instruments']:
 						inst_button.setChecked(sel['instruments'][inst_button.inst.inst_id])
 					else:
-						logging.warning('Button "%s" not found in project def', inst_button.inst.inst_id)
+						logging.warning('Button "%s" not found in project def',
+							inst_button.inst.inst_id)
 			else:
 				logging.warning('Group "%s" not found in project def', group_frame.group_id)
 
@@ -380,7 +382,6 @@ class InstrumentButton(QPushButton):
 		"""
 		self.setChecked(state == Qt.Checked)
 
-	# pylint: disable-next = invalid-name
 	def checkStateSet(self):
 		"""
 		Extends QAbstractButton.checkStateSet.
@@ -389,7 +390,6 @@ class InstrumentButton(QPushButton):
 		with SigBlock(self.checkbox):
 			self.checkbox.setChecked(self.isChecked())
 
-	# pylint: disable-next = invalid-name
 	def mousePressEvent(self, event):
 		"""
 		Overrides mouse so that only the contained checkbox will toggle this widget's state.
@@ -397,7 +397,6 @@ class InstrumentButton(QPushButton):
 		event.accept()
 		self.mouse_press()
 
-	# pylint: disable-next = invalid-name
 	def mouseReleaseEvent(self, event):
 		"""
 		Overrides mouse so that only the contained checkbox will toggle this widget's state.
@@ -433,12 +432,10 @@ class InstrumentLabel(QLabel):
 		self.setText(inst.name)
 		self.setSizePolicy(QSizePolicy.MinimumExpanding, QSizePolicy.Preferred)
 
-	# pylint: disable-next = invalid-name
 	def mousePressEvent(self, event):
 		self.parent().mouse_press()
 		event.accept()
 
-	# pylint: disable-next = invalid-name
 	def mouseReleaseEvent(self, event):
 		self.parent().mouse_release()
 		event.accept()

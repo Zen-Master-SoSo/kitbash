@@ -20,13 +20,11 @@
 """
 A GUI application which you can use to create a new SFZ drumkit from pieces of other drumkits.
 """
-import logging
+import logging	# noqa F401
 from os.path import dirname, basename, splitext, join
 from glob import glob
 from functools import lru_cache
-from PyQt5.QtCore import QSettings
-from PyQt5.QtWidgets import QApplication, QSplitter
-from qt_extras import DevilBox
+from PyQt5.QtWidgets import QApplication
 from qt_extras.settings import get_setting
 from xdg_soso import XDGSetup
 

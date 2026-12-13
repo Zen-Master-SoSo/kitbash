@@ -95,12 +95,13 @@ def main():
 		except OSError as err:
 			if err.errno == 18:
 				print(f'Error {err}')
-				print('You probably tried to hardlink samples to a drive different from the one they are on.')
+				print('You probably tried to hardlink samples ' +\
+					'to a drive different from the one they are on.')
 				print('\nTry another sample mode:\n')
 				p.print_help()
 			else:
 				log_error(err)
-		except Exception as err:
+		except Exception as err:	# noqa BLE001
 			log_error(err)
 
 

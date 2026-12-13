@@ -38,3 +38,16 @@ push = false
 "kitbash/__init__.py" = [
     '^__version__ = "{version}"$',
 ]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+ignore = ["LOG015", "I001", "RUF100"]
+extend-select = ["E501"]
+
+[tool.ruff.format]
+quote-style = "single"
+indent-style = "tab"
+skip-magic-trailing-comma = true
+

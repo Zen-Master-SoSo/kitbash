@@ -54,7 +54,6 @@ UPDATES_DEBOUNCE = 680
 MESSAGE_TIMEOUT = 2400
 
 
-# pylint: disable-next = missing-class-docstring
 class MainWindow(QMainWindow, GeometrySaver):
 
 	instance = None
@@ -260,9 +259,10 @@ class MainWindow(QMainWindow, GeometrySaver):
 				self.project_loading = True
 				self.saved_sfz_filename = self.project_definition['saved_sfz_filename']
 				self.saved_sfz_samples_mode = self.project_definition['saved_sfz_samples_mode']
-				for sfzfile in self.project_definition['drumkits'].keys():
+				for sfzfile in self.project_definition['drumkits']:
 					self.load_drumkit(sfzfile)
-				self.statusbar.showMessage(f'Loaded project {self.project_filename}', MESSAGE_TIMEOUT)
+				self.statusbar.showMessage(f'Loaded project {self.project_filename}',
+					MESSAGE_TIMEOUT)
 		else:
 			self.unregister_recent_project(filename)
 			DevilBox(f"Project not found: {filename}")
@@ -317,7 +317,6 @@ class MainWindow(QMainWindow, GeometrySaver):
 	# -----------------------------------------------------------------
 	# Quit / close / signals
 
-	# pylint: disable-next = invalid-name
 	def closeEvent(self, event):
 		"""
 		PyQt closeEvent overload.

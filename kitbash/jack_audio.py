@@ -20,7 +20,7 @@
 """
 Provides MainWindow of the kitbash application.
 """
-import logging	# pylint: disable = unused-import
+import logging	# noqa: F401
 from tempfile import mkstemp
 from os import unlink
 from qt_extras.settings import get_setting, set_setting
