@@ -28,7 +28,7 @@ from PyQt5.QtWidgets import QApplication
 from qt_extras.settings import get_setting
 from xdg_soso import XDGSetup
 
-__version__ = "1.13.1"
+__version__ = "1.13.2"
 
 VENDOR_NAME					= 'ZenSoSo'
 APPLICATION_NAME			= 'KitBash'
